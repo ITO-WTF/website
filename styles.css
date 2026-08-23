@@ -190,7 +190,6 @@ footer a:hover, footer a:focus-visible { color: var(--lilac); }
 
 @media (max-width: 40rem) {
   .stage { min-height: 58vh; }
-  .wordmark { font-size: clamp(4.25rem, 22vw, 6.5rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
