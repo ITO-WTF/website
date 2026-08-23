@@ -1,7 +1,7 @@
 :root {
   --cream: #FAFAF7;
   --paper: #F5F2EC;
-  --ink: #141414;
+  --ink: #0A0A0A;
   --muted: #5C5A55;
   --lilac: #6D28D9;
   --line: #E4DFD4;
@@ -16,7 +16,7 @@ body {
   min-height: 100vh;
   background: var(--cream);
   color: var(--ink);
-  font-family: Geist, "Geist Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1.0625rem;
   line-height: 1.55;
   letter-spacing: -0.011em;
@@ -29,12 +29,31 @@ body {
   padding: 0.4rem 0.7rem;
   background: var(--ink);
   color: var(--cream);
-  z-index: 10;
+  z-index: 20;
 }
 .skip:focus { top: 0.75rem; }
 
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 1.25rem 1.5rem;
+  background: var(--cream);
+  pointer-events: none;
+}
+.loader p {
+  margin: 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+html:not(.is-loading) .loader { display: none; }
+
 .top, main, footer {
-  width: min(40rem, calc(100% - 2.5rem));
+  width: min(42rem, calc(100% - 2.5rem));
   margin-inline: auto;
 }
 
@@ -42,17 +61,16 @@ body {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding: 1.75rem 0 0;
+  padding: 1.25rem 0 0;
 }
 
-.mark {
+.mark-mini {
   margin: 0;
   font-family: Newsreader, "Iowan Old Style", Georgia, serif;
-  font-size: 1.75rem;
+  font-size: 1.15rem;
   font-weight: 400;
   font-variation-settings: "opsz" 72;
   letter-spacing: -0.03em;
-  line-height: 1;
 }
 
 nav a {
@@ -62,42 +80,61 @@ nav a {
 }
 nav a:hover, nav a:focus-visible { color: var(--lilac); }
 
-.hero {
-  padding: 4.5rem 0 3.25rem;
+.stage {
+  position: relative;
+  width: min(72rem, calc(100% - 1.5rem));
+  margin: 0.5rem auto 0;
+  min-height: min(78vh, 40rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
-.path {
+.walk {
   display: block;
   width: 100%;
   height: auto;
-  margin: 0 0 1.75rem;
   color: var(--lilac);
-  opacity: 0.55;
 }
 
-h1 {
-  margin: 0 0 0.85rem;
-  font-family: Newsreader, "Iowan Old Style", Georgia, serif;
-  font-size: clamp(1.85rem, 4.6vw, 2.45rem);
+.walk-path {
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 0;
+}
+
+html:not(.is-loading) .walk-path {
+  animation: walk-in 1.6s ease-out both;
+}
+
+.wordmark {
+  margin: -1.5rem 0 0;
+  text-align: center;
+  font-family: Newsreader, "Iowan Old Style", Georgia, Times, serif;
+  font-size: clamp(120px, 22vw, 240px);
   font-weight: 400;
   font-variation-settings: "opsz" 72;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  color: var(--ink);
 }
 
+.wordmark .o { color: var(--lilac); }
+
+main { padding: 2.75rem 0 0; }
+
 .lede {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1rem;
   color: var(--muted);
   max-width: 28rem;
+  font-size: 1.125rem;
 }
 
 .status {
   margin: 0 0 1.75rem;
-  font-size: 0.9rem;
-  color: var(--ink);
+  font-size: 0.95rem;
 }
 
-.cta { margin: 0; }
+.cta { margin: 0 0 2.5rem; }
 
 .btn {
   display: inline-block;
@@ -114,7 +151,6 @@ h1 {
   padding: 1.75rem 0 0;
   border-top: 1px solid var(--line);
 }
-
 .block:last-of-type { padding-bottom: 3rem; }
 
 h2 {
@@ -128,11 +164,7 @@ h2 {
 
 .block p { margin: 0 0 0.85rem; max-width: 36rem; }
 
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+ul { margin: 0; padding: 0; list-style: none; }
 
 li {
   margin: 0;
@@ -140,9 +172,7 @@ li {
   border-top: 1px solid var(--line);
   max-width: 36rem;
 }
-
 li:first-child { border-top: 0; padding-top: 0.15rem; }
-
 li strong { font-weight: 550; }
 
 footer {
@@ -154,19 +184,21 @@ footer {
   color: var(--muted);
   font-size: 0.85rem;
 }
-
 footer p { margin: 0; }
-
-footer a {
-  color: var(--muted);
-  text-decoration: none;
-}
+footer a { color: var(--muted); text-decoration: none; }
 footer a:hover, footer a:focus-visible { color: var(--lilac); }
 
 @media (max-width: 40rem) {
-  .hero { padding-top: 3rem; }
+  .stage { min-height: 58vh; }
+  .wordmark { font-size: clamp(4.25rem, 22vw, 6.5rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto; }
+  html:not(.is-loading) .walk-path { animation: none; }
+}
+
+@keyframes walk-in {
+  from { stroke-dashoffset: 1600; }
+  to { stroke-dashoffset: 0; }
 }
