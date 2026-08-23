@@ -6,19 +6,15 @@ Static coming-soon page for Ito: risk-priced capital for the agent economy, on B
 
 - `index.html` — landing
 - `styles.css` — layout and type
+- `motion.js` — Brownian field and section paths
 - `LICENSE` — Apache-2.0
 
 ## Deploy
 
-Point the production host for **ito.wtf** at this repository (Vercel or any static host).
+This repository is the source for **ito.wtf**. The public preview is a separate Vercel file-deploy (`ito-website-preview`) and is not the production domain.
 
-1. Import `ITO-WTF/website`.
-2. Framework: Other / static. Root: repository root. Output: none (serve files as-is).
-3. Production branch: `main`.
-4. Attach the `ito.wtf` domain in the host dashboard and set DNS as the host instructs.
-
-There is no application server and no waitlist backend. The page is HTML and CSS only.
+There is no application server and no waitlist backend. The X account is the update channel.
 
 ## Notes
 
-Public copy is L0 only (Verified Revenue Oracle, Ito Score, leaderboard) and “Coming soon on Base mainnet.” Do not add dates, TVL, token, or partner marks without a source.
+Public copy is L0 only (Verified Revenue Oracle, Ito Score, leaderboard) as design, plus “Coming soon on Base mainnet.” Do not add dates, TVL, token, waitlist counts, or partner marks without a source.

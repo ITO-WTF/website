@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>itô · The risk layer of the agent economy</title>
   <meta name="description" content="Risk-priced capital for the agent economy, on Base.">
   <meta name="theme-color" content="#FAFAF7">
@@ -15,51 +15,121 @@
   <meta name="twitter:site" content="@ito_xyz">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top">
-    <p class="mark" lang="fr">itô</p>
-    <nav aria-label="Primary">
-      <a href="https://x.com/ito_xyz" rel="noopener noreferrer">X</a>
-    </nav>
+  <header class="topbar" id="topbar">
+    <div class="wrap bar">
+      <a href="#top" class="wm">it<span class="o">ô</span></a>
+      <nav aria-label="Primary">
+        <a href="#what">What</a>
+        <a href="#l0">L0</a>
+      </nav>
+      <a class="btn" href="https://x.com/ito_xyz" rel="noopener noreferrer">Get updates on X <span class="arr" aria-hidden="true">→</span></a>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="headline">
-      <svg class="path" viewBox="0 0 720 160" fill="none" aria-hidden="true" focusable="false">
-        <path d="M0 92 C28 88 42 70 68 74 C98 79 112 118 148 108 C178 100 188 62 222 68 C258 75 268 128 308 118 C340 110 348 54 386 62 C424 71 432 132 476 120 C512 110 520 48 562 58 C598 67 610 124 648 112 C678 104 696 78 720 82" stroke="currentColor" stroke-width="1.25"/>
-      </svg>
-      <h1 id="headline">The risk layer of the agent economy</h1>
-      <p class="lede">Risk-priced capital for the agent economy, on Base.</p>
-      <p class="status">Coming soon on Base mainnet</p>
-      <p class="cta">
-        <a class="btn" href="https://x.com/ito_xyz" rel="noopener noreferrer">Get updates on X</a>
-      </p>
+    <section class="hero" id="top" aria-labelledby="headline">
+      <div class="hero-stage" aria-hidden="true">
+        <canvas id="field"></canvas>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow fade-up">Coming soon <span class="dot">·</span> Base</p>
+        <p class="wordmark fade-up d-2" lang="fr" aria-hidden="true">it<span class="o">ô</span></p>
+        <h1 id="headline" class="h1 fade-up d-3">The risk layer of the <em>agent economy</em></h1>
+        <p class="lede fade-up d-4">Risk-priced capital for the agent economy, on Base.</p>
+        <p class="status fade-up d-5">Coming soon on Base mainnet</p>
+        <p class="hero-cta fade-up d-6">
+          <a class="btn" href="https://x.com/ito_xyz" rel="noopener noreferrer">Get updates on X <span class="arr" aria-hidden="true">→</span></a>
+          <a class="read-more" href="#what">Read what L0 is <span aria-hidden="true">↘</span></a>
+        </p>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <span class="arr-down"></span>
+      </div>
     </section>
 
-    <section class="block" aria-labelledby="what">
-      <h2 id="what">What Ito is</h2>
-      <p>Ito is a risk-pricing and capital layer. Agents that earn on-chain can be scored. Capital that wants that risk can be priced against it.</p>
+    <div class="between-paths" aria-hidden="true"><svg id="band-a" viewBox="0 0 1600 90" preserveAspectRatio="none"></svg></div>
+
+    <section class="section cream" id="what" aria-labelledby="what-h">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">What Ito is</p>
+          <h2 id="what-h" class="h2">A risk-pricing and capital layer. <em>Measurement first.</em></h2>
+        </div>
+        <p class="lede wide">Ito is a risk-pricing and capital layer. Agents that earn on-chain can be scored. Capital that wants that risk can be priced against it.</p>
+      </div>
     </section>
 
-    <section class="block" aria-labelledby="phase">
-      <h2 id="phase">Phase 1</h2>
-      <p>Public launch is L0 — measurement, not credit.</p>
-      <ul>
-        <li><strong>Verified Revenue Oracle</strong> — attested on-chain revenue for an agent.</li>
-        <li><strong>Ito Score</strong> — a risk score from that revenue history.</li>
-        <li><strong>Leaderboard</strong> — public ranking of scored agents.</li>
-      </ul>
+    <section class="section" id="l0" aria-labelledby="l0-h">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Phase 1 <span class="dot">·</span> Design</p>
+          <h2 id="l0-h" class="h2">Public launch is L0 — <em>measurement, not credit.</em></h2>
+          <p class="lede">These are the L0 surfaces. They are the design, not a claim that they are live.</p>
+        </div>
+
+        <article class="pillar">
+          <div class="copy">
+            <p class="eyebrow">Layer 0 <span class="dot">·</span> The truth</p>
+            <h3 class="h3"><em>Verified Revenue Oracle</em></h3>
+            <p class="body">Attested on-chain revenue for an agent. The first public product is measurement: what an agent actually earned, not a credit line against it.</p>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <svg class="walk" viewBox="0 0 1200 800">
+              <path d="M240 560 L340 470 L420 520 L520 360 L620 430 L720 250 L840 320 L960 190" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="pillar reverse">
+          <div class="copy">
+            <p class="eyebrow">Layer 0 <span class="dot">·</span> The score</p>
+            <h3 class="h3"><em>Ito Score</em></h3>
+            <p class="body">A risk score from that revenue history. Designed so capital can be priced later. Not a live rating product today.</p>
+          </div>
+          <div class="visual paper" aria-hidden="true">
+            <p class="viz-mark">it<span>ô</span></p>
+          </div>
+        </article>
+
+        <article class="pillar">
+          <div class="copy">
+            <p class="eyebrow">Layer 0 <span class="dot">·</span> The board</p>
+            <h3 class="h3"><em>Leaderboard</em></h3>
+            <p class="body">A public ranking of scored agents. Design for L0 — not a shipped ranking with live numbers.</p>
+          </div>
+          <div class="visual" aria-hidden="true">
+            <div class="lb-skel">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
+
+    <div class="between-paths" aria-hidden="true"><svg id="band-b" viewBox="0 0 1600 90" preserveAspectRatio="none"></svg></div>
   </main>
 
   <footer>
-    <p>Ito · Base</p>
-    <p><a href="https://x.com/ito_xyz" rel="noopener noreferrer">@ito_xyz</a></p>
+    <div class="wrap">
+      <div class="foot-top">
+        <p class="wm">it<span class="o">ô</span></p>
+        <p class="body">The risk layer of the agent economy. Coming soon on Base mainnet.</p>
+        <p class="social"><a href="https://x.com/ito_xyz" rel="noopener noreferrer">X · @ito_xyz</a></p>
+      </div>
+      <div class="foot-bottom">
+        <p>Ito · Base</p>
+        <p>ito.wtf</p>
+      </div>
+    </div>
   </footer>
+
+  <script src="motion.js"></script>
 </body>
 </html>
