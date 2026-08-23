@@ -1,37 +1,30 @@
-# itô · public landing
+# itô — public landing
 
-Static source for the Ito public landing page. This directory is the source of
-truth for the public site.
+Static site for ito on Base. This repository is the source for the public site.
 
 ## Files
 
-- `index.html` — the page. Single page, no build step.
-- `styles.css` — all styling. Design tokens live in `:root`.
-- `motion.js` — entry choreography only (loader, path draw-on, reveals).
-  The page is fully usable and fully drawn without it.
+- `index.html` — single page: hero, thesis, lineage timeline, L0, closer, footer
+- `styles.css` — design tokens and layout (paper/cream, ink, lilac; Newsreader + Geist + JetBrains Mono via Google Fonts)
+- `motion.js` — Brownian field, band paths, scroll-driven lineage timeline, topbar and reveal behavior
+
+No build step, no dependencies, no server-side code.
 
 ## Deploy
 
-Upload the contents of this directory as-is to any static host. There is no
-build step, no dependencies, and no server-side code.
+Any static host works. Upload the three files as-is:
 
-- All asset references are relative, so the site works from a domain root or a
-  subpath.
-- Fonts (Newsreader, Geist) load from Google Fonts; everything else is
-  self-contained, including the favicon (inline SVG data URI).
+- **Vercel / Netlify:** point at this directory; framework preset "Other/None", no build command, output directory `.`
+- **Cloudflare Pages:** direct upload or repo, build command empty, output `.`
+- **GitHub Pages:** serve from the repo root or `/docs`
+- **Nginx / S3 + CDN:** copy files, serve `index.html` at `/`
 
-## Behavior notes
+Notes:
 
-- **Loader** — "Unpacking..." shows bottom-right for ~900ms, once per browser
-  session (`sessionStorage` key `ito-unpacked`), then the lilac path draws on.
-- **Reduced motion** — with `prefers-reduced-motion: reduce`, all animation is
-  skipped and the composition renders static and fully drawn. Same for no-JS.
-- **Palette** — cream `#FAFAF7`, paper `#F5F2EC`, ink `#0A0A0A`, lilac
-  `#6D28D9`, muted `#5C5A55` / `#4B5563`.
+- Fonts load from `fonts.googleapis.com` / `fonts.gstatic.com` — allow those in any CSP. To self-host fonts later, replace the `<link>` tags in `index.html` and add `@font-face` rules to `styles.css`.
+- Suggested cache headers: short (or no) cache on `index.html`; long cache on `styles.css` / `motion.js` if you add content hashes to their names, otherwise keep them short too.
+- The page degrades cleanly without JavaScript (content is fully readable; the animated field and timeline motion are progressive enhancements) and respects `prefers-reduced-motion`.
 
-## Editing
+## Editing copy
 
-- Copy lives directly in `index.html`.
-- The Brownian walk is the inline `<svg class="walk">` path in `index.html`
-  (viewBox `0 0 1200 800`); the small favicon path echoes it.
-- Colors and type are CSS custom properties at the top of `styles.css`.
+All copy lives in `index.html`. Keep claims to what is true at deploy time — the page currently states that L0 (Verified Revenue Oracle, Ito Score, Leaderboard) is design, coming soon on Base mainnet, with updates at [@ito_xyz](https://x.com/ito_xyz).

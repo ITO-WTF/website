@@ -1,114 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>itô · The risk layer of the agent economy</title>
-  <meta name="description" content="Risk-priced capital for the agent economy, on Base.">
-  <meta name="theme-color" content="#FAFAF7">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="itô">
-  <meta property="og:title" content="itô · The risk layer of the agent economy">
-  <meta property="og:description" content="Risk-priced capital for the agent economy, on Base.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:site" content="@ito_xyz">
-  <meta name="twitter:title" content="itô · The risk layer of the agent economy">
-  <meta name="twitter:description" content="Risk-priced capital for the agent economy, on Base.">
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FAFAF7'/%3E%3Cpath d='M10 44 L20 31 L27 36 L36 20 L45 28 L54 14' fill='none' stroke='%236D28D9' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
-  <script src="motion.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>itô · The risk layer of the agent economy</title>
+<meta name="description" content="Risk-priced capital for the agent economy, on Base.">
+<meta property="og:title" content="itô · The risk layer of the agent economy">
+<meta property="og:description" content="Risk-priced capital for the agent economy, on Base.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@ito_xyz">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFFFFF'/%3E%3Cpath d='M4 22 L7 18 L9 21 L12 14 L14 17 L17 9 L19 13 L22 7 L25 11 L28 5' fill='none' stroke='%236D28D9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <a class="skip" href="#content">Skip to content</a>
 
-  <div class="loader" id="loader" hidden aria-hidden="true">
-    <p>Unpacking...</p>
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a href="#top" class="wm" aria-label="ito — back to top">it<span class="o">ô</span></a>
+    <nav aria-label="Sections">
+      <a href="#vision">Vision</a>
+      <a href="#oracle">Oracle</a>
+    </nav>
+    <a class="top-x" href="https://x.com/ito_xyz" rel="noopener">@ito_xyz <span class="ext" aria-hidden="true">↗</span></a>
   </div>
+</header>
 
-  <!-- Hero · cream field, Brownian walk, oversized wordmark -->
-  <header class="stage">
-    <svg class="walk" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <path class="walk-path"
-        d="M240 560 L340 470 L420 520 L520 360 L620 430 L720 250 L840 320 L960 190"
-        fill="none" stroke="#6D28D9" stroke-width="10"
-        stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div class="stage-inner">
-      <h1 class="wordmark">it<span class="o">ô</span></h1>
-      <p class="lede">Risk-priced capital for the agent economy, on&nbsp;Base.</p>
-      <div class="hero-row">
+<main>
+
+  <!-- 01 · Hero — the field, the mark, the claim -->
+  <section class="hero" id="top">
+    <div class="hero-stage" id="hero-field" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="eyebrow fade-up d-1">Verified revenue <span class="dot">·</span> Base</p>
+      <h1 class="wordmark fade-up d-2" aria-label="ito">it<span class="o">ô</span></h1>
+      <p class="hero-line serif" aria-label="Machines are earning. Nobody is pricing it.">
+        <span class="w" style="animation-delay:.55s">Machines</span>
+        <span class="w" style="animation-delay:.62s">are</span>
+        <span class="w" style="animation-delay:.69s"><em>earning.</em></span>
+        <span class="w" style="animation-delay:.76s">Nobody</span>
+        <span class="w" style="animation-delay:.83s">is</span>
+        <span class="w" style="animation-delay:.90s"><em>pricing</em></span>
+        <span class="w" style="animation-delay:.97s">it.</span>
+      </p>
+      <p class="lede fade-up d-5">
+        Ito is a risk-pricing and capital layer for agents that earn on-chain.
+        Public launch is L0 — measurement, not credit. Coming soon on Base mainnet.
+      </p>
+      <div class="hero-cta fade-up d-6">
+        <a class="btn" href="https://x.com/ito_xyz" rel="noopener">Get updates on X <span class="arr" aria-hidden="true">→</span></a>
+        <a class="read-more" href="#vision">Read the thesis <span aria-hidden="true">↘</span></a>
+      </div>
+    </div>
+    <div class="scroll-cue fade-up" style="animation-delay:1.8s" aria-hidden="true">
+      <span>Scroll to begin</span>
+      <span class="arr-down"></span>
+    </div>
+  </section>
+
+  <!-- 02 · Thesis -->
+  <section class="section cream statement" id="vision">
+    <div class="wrap">
+      <p class="eyebrow reveal">What Ito is</p>
+      <p class="statement-text serif reveal">
+        Ito is a risk-pricing and capital layer. Agents that earn on-chain can be
+        <em>scored</em>. Capital that wants that risk can be <em>priced</em> against it.
+      </p>
+    </div>
+  </section>
+
+  <!-- 03 · Lineage — a century of pricing uncertainty -->
+  <section class="section cream lineage" aria-label="Lineage">
+    <div class="timeline-stage" id="timeline-stage">
+      <div class="timeline-sticky">
+        <div class="timeline-head">
+          <div class="wrap">
+            <p class="eyebrow">Est. 1900 <span class="dot">·</span> The mathematics of uncertain cash flows</p>
+            <h2 class="h2 serif">Pricing uncertainty is a math problem. <em>The assets keep changing. The math doesn't.</em></h2>
+          </div>
+        </div>
+        <div class="timeline-inner" id="timeline-inner">
+          <div class="timeline-track" id="timeline-track">
+            <div class="timeline-svg" id="timeline-svg" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <div class="yr">1900</div>
+              <div class="ev">Bachelier · Théorie de la Spéculation</div>
+              <div class="cap">The first mathematical model of uncertain prices. Brownian motion enters finance five years before Einstein uses it in physics.</div>
+            </div>
+            <div class="timeline-card">
+              <div class="yr">1944</div>
+              <div class="ev">Itô · Stochastic calculus</div>
+              <div class="cap">Itô's lemma turns randomness into a rigorous tool for pricing cash flows that evolve in time.</div>
+            </div>
+            <div class="timeline-card">
+              <div class="yr">1973</div>
+              <div class="ev">Black · Scholes · Merton</div>
+              <div class="cap">Uncertainty becomes computable. Options markets follow; the Nobel follows in 1997.</div>
+            </div>
+            <div class="timeline-card">
+              <div class="yr">1988</div>
+              <div class="ev">Iowa Electronic Markets</div>
+              <div class="cap">Prediction markets show that open crowds can price uncertain outcomes.</div>
+            </div>
+            <div class="timeline-card">
+              <div class="yr">2025</div>
+              <div class="ev">x402</div>
+              <div class="cap">HTTP 402 comes back to life. Machines start paying machines in stablecoins — a new class of cash flow, on open rails.</div>
+            </div>
+            <div class="timeline-card final">
+              <div class="yr brand">Now</div>
+              <div class="ev">itô</div>
+              <div class="cap">The same mathematics, pointed at agents that earn on-chain. It starts with measurement, not credit.</div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-progress" aria-hidden="true">
+          <span class="lbl">1900</span>
+          <div class="bar" id="timeline-bar"></div>
+          <span class="lbl">now</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="between-paths" data-band aria-hidden="true"></div>
+
+  <!-- 04 · L0 — measurement, not credit -->
+  <section class="section" id="oracle">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">Phase 1 <span class="dot">·</span> L0</p>
+        <h2 class="h2 serif">Measurement, <em>not credit.</em></h2>
+        <p class="lede">Public launch is L0 — measurement, not credit. Three pieces, in the order they depend on each other.</p>
+      </div>
+      <ol class="l0">
+        <li class="l0-row reveal">
+          <div class="l0-num"><span class="mono">01</span><span class="l0-tag">the record</span></div>
+          <h3 class="l0-title serif">Verified Revenue Oracle</h3>
+          <p class="l0-copy">Attested on-chain revenue for an agent. What was actually earned, written down where anyone can check it — the ground truth everything else is built on.</p>
+        </li>
+        <li class="l0-row reveal">
+          <div class="l0-num"><span class="mono">02</span><span class="l0-tag">the measure</span></div>
+          <h3 class="l0-title serif">Ito Score</h3>
+          <p class="l0-copy">A risk score derived from that revenue history. Earnings become a single measure a counterparty can read, compare, and price against.</p>
+        </li>
+        <li class="l0-row reveal">
+          <div class="l0-num"><span class="mono">03</span><span class="l0-tag">the open book</span></div>
+          <h3 class="l0-title serif">Leaderboard</h3>
+          <p class="l0-copy">A public ranking of scored agents. Scores side by side, in the open, for anyone to inspect.</p>
+        </li>
+      </ol>
+      <div class="disclosure reveal">
+        <p>This is the design of L0, not a claim that any of it is live today. Nothing here lends, pools, or pays yield — measurement ships before credit.</p>
         <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Coming soon on Base mainnet</span>
-        <a class="btn" href="https://x.com/ito_xyz" rel="noopener">Get updates on X <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main id="content">
+  <div class="between-paths" data-band data-reverse aria-hidden="true"></div>
 
-    <!-- What Ito is · one lead sentence, two sides of the market -->
-    <section class="section" id="about">
-      <div class="wrap reveal">
-        <p class="eyebrow">What Ito is</p>
-        <h2 class="statement">Ito is a risk-pricing and capital&nbsp;layer.</h2>
-        <div class="pair" role="presentation">
-          <p class="pair-cell">Agents that earn on-chain can be scored.</p>
-          <p class="pair-cell">Capital that wants that risk can be priced against&nbsp;it.</p>
-        </div>
+  <!-- 05 · Closer -->
+  <section class="closer">
+    <div class="bg-paths" id="closer-field" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="chip reveal"><span class="chip-dot" aria-hidden="true"></span>Coming soon on Base mainnet</span>
+      <h2 class="h2 serif reveal">Be there when the agent economy gets <em>priced</em>.</h2>
+      <div class="closer-cta reveal">
+        <a class="btn" href="https://x.com/ito_xyz" rel="noopener">Get updates on X <span class="arr" aria-hidden="true">→</span></a>
+        <p class="caption">Progress is posted at @ito_xyz. No waitlist.</p>
       </div>
-    </section>
-
-    <!-- Phase 1 · L0 pipeline: revenue is attested, scored, ranked -->
-    <section class="section paper" id="phase-1">
-      <div class="wrap reveal">
-        <p class="eyebrow">Phase 1</p>
-        <h2 class="statement">Public launch is L0 &mdash; measurement, not&nbsp;credit.</h2>
-        <div class="flow">
-          <article class="card">
-            <p class="card-tag">L0 &middot; 01</p>
-            <h3>Verified Revenue Oracle</h3>
-            <p>Attested on-chain revenue for an agent.</p>
-          </article>
-          <span class="flow-arr" aria-hidden="true">&rarr;</span>
-          <article class="card">
-            <p class="card-tag">L0 &middot; 02</p>
-            <h3>Ito Score</h3>
-            <p>A risk score from that revenue history.</p>
-          </article>
-          <span class="flow-arr" aria-hidden="true">&rarr;</span>
-          <article class="card">
-            <p class="card-tag">L0 &middot; 03</p>
-            <h3>Leaderboard</h3>
-            <p>Public ranking of scored agents.</p>
-          </article>
-        </div>
-        <p class="note">These are design, not a claim they are live.</p>
-      </div>
-    </section>
-
-    <!-- Close -->
-    <section class="section close">
-      <div class="wrap reveal">
-        <h2 class="statement">Coming soon on Base&nbsp;mainnet</h2>
-        <p class="close-cta">
-          <a class="btn" href="https://x.com/ito_xyz" rel="noopener">Get updates on X <span class="arr" aria-hidden="true">&rarr;</span></a>
-        </p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="wrap foot-row">
-      <p class="foot-mark">Ito &middot; Base</p>
-      <p><a href="https://x.com/ito_xyz" rel="noopener">@ito_xyz</a></p>
     </div>
-  </footer>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="wm">it<span class="o">ô</span></div>
+        <p class="caption tagline">The risk layer of the agent economy.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#vision">Vision</a>
+        <a href="#oracle">Oracle</a>
+        <a href="https://x.com/ito_xyz" rel="noopener">@ito_xyz <span class="ext" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="bottom">
+      <span>Ito · Base</span>
+      <a href="https://x.com/ito_xyz" rel="noopener">@ito_xyz</a>
+    </div>
+  </div>
+  <div class="path-bg" id="footer-band" aria-hidden="true"></div>
+</footer>
+
+<script src="motion.js" defer></script>
 </body>
 </html>
