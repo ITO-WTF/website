@@ -80,7 +80,7 @@
     }, opts || {});
 
     var mobile = window.matchMedia('(max-width: 720px)').matches;
-    var n = mobile ? 5 : o.count;
+    var n = mobile ? 6 : o.count;
     var steps = mobile ? Math.floor(o.steps * 0.7) : o.steps;
     var uid = 'bw' + (fieldId++);
     var ox = (o.origin[0] / 100) * o.width;
@@ -106,7 +106,7 @@
 
     var faint = svgEl('g', {
       mask: 'url(#' + uid + '-m)', fill: 'none', stroke: '#A78BFA',
-      'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': '1'
+      'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': '0.9'
     });
     svg.appendChild(defs);
     svg.appendChild(faint);
@@ -143,7 +143,7 @@
         );
         var d = pathToD(pts);
         var L = approxLength(pts);
-        var op = 0.14 + Math.random() * 0.30;
+        var op = 0.07 + Math.random() * 0.15;
         var p = svgEl('path', { d: d });
         stylePath(p, L, op,
           'bw-draw ' + o.revealMs + 'ms cubic-bezier(.22,.6,.2,1) ' + (i * o.staggerMs) + 'ms forwards, ' +
@@ -171,16 +171,16 @@
       var d = pathToD(pts);
       var L = approxLength(pts);
       var p = svgEl('path', {
-        d: d, stroke: '#6D28D9', 'stroke-width': '2.4',
+        d: d, stroke: '#6D28D9', 'stroke-width': '7.5',
         'stroke-linecap': 'round', 'stroke-linejoin': 'round'
       });
-      stylePath(p, L, 0.9, 'bw-draw 6500ms cubic-bezier(.22,.6,.2,1) 900ms forwards');
+      stylePath(p, L, 0.92, 'bw-draw 6500ms cubic-bezier(.22,.6,.2,1) 900ms forwards');
       sig.appendChild(p);
 
       var dot = svgEl('circle', {
         cx: pts[pts.length - 2].toFixed(2),
         cy: pts[pts.length - 1].toFixed(2),
-        r: 3.2, fill: '#6D28D9'
+        r: 4.2, fill: '#6D28D9'
       });
       if (reduced) {
         dot.style.opacity = 0.9;
@@ -370,12 +370,12 @@
   /* ---------- Boot ---------- */
 
   brownianField(document.getElementById('hero-field'), {
-    count: 11, steps: 240, scale: 5.4, drift: 0.55,
+    count: 17, steps: 240, scale: 5.4, drift: 0.55,
     width: 1400, height: 900, loopMs: 12000, revealMs: 7500,
     signature: true
   });
   brownianField(document.getElementById('closer-field'), {
-    count: 9, steps: 200, scale: 4.0, drift: 0.35,
+    count: 12, steps: 200, scale: 4.0, drift: 0.35,
     width: 1600, height: 700, loopMs: 14000, revealMs: 9000
   });
   document.querySelectorAll('[data-band]').forEach(function (el) {
