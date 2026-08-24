@@ -5,8 +5,8 @@ Static site for ito on Base. This repository is the source for the public site.
 ## Files
 
 - `index.html` — single page: hero, thesis, lineage timeline, L0, closer, footer
-- `styles.css` — design tokens and layout (paper/cream, ink, lilac; Newsreader + Geist + JetBrains Mono via Google Fonts)
-- `motion.js` — Brownian field, band paths, scroll-driven lineage timeline, topbar and reveal behavior
+- `styles.css` — design tokens and layout (cream paper, ink, lilac; Newsreader + Geist + JetBrains Mono via Google Fonts)
+- `motion.js` — Brownian field, band paths, scroll-driven lineage timeline, loader, topbar and reveal behavior
 
 No build step, no dependencies, no server-side code.
 
