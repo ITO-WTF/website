@@ -1,7 +1,5 @@
 /* itô · motion
-   All math is computed live — Box-Muller for Gaussian increments, applied as
-   Geometric Brownian Motion in 2D. Inspect element and you can read the
-   stochastic processes the page is rendering. */
+   Box-Muller Gaussian increments, drawn as a 2D Brownian field. */
 
 (function () {
   'use strict';
@@ -10,9 +8,6 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fieldId = 0;
 
-  /* ---------- Math ---------- */
-
-  // Standard normal sample via Box-Muller transform.
   function boxMuller() {
     var u1 = Math.random();
     var u2 = Math.random();
@@ -20,7 +15,6 @@
     return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
   }
 
-  // 2D Brownian path (GBM increments) from origin, with optional drift and curl.
   function generatePath(origin, steps, scale, drift, curl) {
     drift = drift || [0, 0];
     curl = curl || 0;
@@ -65,11 +59,6 @@
     return n;
   }
 
-  /* ---------- BrownianField — the signature visual ----------
-     N faint stochastic walks emanating from a center with a slow dash-reveal
-     sweep and ambient regenerate cycle. Optionally one thick accent walk —
-     the brand mark — drawn once and left standing. */
-
   function brownianField(host, opts) {
     if (!host) return;
     var o = Object.assign({
@@ -93,10 +82,9 @@
     });
     svg.style.cssText = 'width:100%;height:100%;display:block';
 
-    // Radial fade so walks dissolve toward the edges of the stage.
     var defs = svgEl('defs');
-    var grad = svgEl('radialGradient', { id: uid + '-g', cx: '50%', cy: '50%', r: '65%' });
-    [['0%', '1'], ['65%', '0.75'], ['100%', '0']].forEach(function (stop) {
+    var grad = svgEl('radialGradient', { id: uid + '-g', cx: '50%', cy: '42%', r: '68%' });
+    [['0%', '1'], ['62%', '0.78'], ['100%', '0']].forEach(function (stop) {
       grad.appendChild(svgEl('stop', { offset: stop[0], 'stop-color': '#fff', 'stop-opacity': stop[1] }));
     });
     var mask = svgEl('mask', { id: uid + '-m' });
@@ -106,7 +94,7 @@
 
     var faint = svgEl('g', {
       mask: 'url(#' + uid + '-m)', fill: 'none', stroke: '#A78BFA',
-      'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': '0.9'
+      'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-width': '1.1'
     });
     svg.appendChild(defs);
     svg.appendChild(faint);
@@ -143,7 +131,7 @@
         );
         var d = pathToD(pts);
         var L = approxLength(pts);
-        var op = 0.07 + Math.random() * 0.15;
+        var op = 0.16 + Math.random() * 0.18;
         var p = svgEl('path', { d: d });
         stylePath(p, L, op,
           'bw-draw ' + o.revealMs + 'ms cubic-bezier(.22,.6,.2,1) ' + (i * o.staggerMs) + 'ms forwards, ' +
@@ -152,13 +140,10 @@
       }
     }
 
-    // The brand mark: one thick lilac walk rising left to right — the same
-    // path as the wordmark's still, drawn live. Steady x, Brownian y with
-    // upward drift, clamped to the stage.
     function drawSignature() {
       var K = 72;
       var xStart = o.width * 0.16, xEnd = o.width * 0.84;
-      var yStart = o.height * 0.68, yEnd = o.height * 0.28;
+      var yStart = o.height * 0.62, yEnd = o.height * 0.22;
       var pts = new Float32Array(K * 2);
       var y = yStart;
       var trend = (yEnd - yStart) / (K - 1);
@@ -166,27 +151,27 @@
         pts[i * 2] = xStart + (i / (K - 1)) * (xEnd - xStart);
         pts[i * 2 + 1] = y;
         y += trend + boxMuller() * 16;
-        y = Math.max(o.height * 0.12, Math.min(o.height * 0.86, y));
+        y = Math.max(o.height * 0.1, Math.min(o.height * 0.78, y));
       }
       var d = pathToD(pts);
       var L = approxLength(pts);
       var p = svgEl('path', {
-        d: d, stroke: '#6D28D9', 'stroke-width': '7.5',
+        d: d, stroke: '#6D28D9', 'stroke-width': '10',
         'stroke-linecap': 'round', 'stroke-linejoin': 'round'
       });
-      stylePath(p, L, 0.92, 'bw-draw 6500ms cubic-bezier(.22,.6,.2,1) 900ms forwards');
+      stylePath(p, L, 0.94, 'bw-draw 1600ms cubic-bezier(.22,.6,.2,1) 200ms forwards');
       sig.appendChild(p);
 
       var dot = svgEl('circle', {
         cx: pts[pts.length - 2].toFixed(2),
         cy: pts[pts.length - 1].toFixed(2),
-        r: 4.2, fill: '#6D28D9'
+        r: 5, fill: '#6D28D9'
       });
       if (reduced) {
         dot.style.opacity = 0.9;
       } else {
         dot.style.opacity = 0;
-        dot.style.animation = 'dot-in .6s ease 9200ms forwards';
+        dot.style.animation = 'dot-in .5s ease 1700ms forwards';
       }
       sig.appendChild(dot);
     }
@@ -195,8 +180,6 @@
     if (o.signature) drawSignature();
     if (!reduced) setInterval(draw, o.loopMs);
   }
-
-  /* ---------- Band path — a single walk across a thin band ---------- */
 
   function bandPath(host, opts) {
     if (!host) return;
@@ -235,10 +218,6 @@
     host.appendChild(svg);
   }
 
-  /* ---------- Lineage — pinned horizontal timeline ----------
-     A single Brownian walk drawn through the era anchors; scroll progress
-     translates the track and extends the drawn portion of the path. */
-
   function initTimeline() {
     var stage = document.getElementById('timeline-stage');
     if (!stage) return;
@@ -271,7 +250,6 @@
       card.style.width = '320px';
     });
 
-    // Brownian walk through the anchors — wiggle vanishes at each anchor.
     var M = 1000;
     var pts = new Float32Array(M * 2);
     var y = anchors[0].y;
@@ -306,7 +284,7 @@
     });
     svg.appendChild(drawn);
     var dots = anchors.map(function (a) {
-      var c = svgEl('circle', { cx: a.x, cy: a.y, r: 2.5, fill: '#FFFFFF', stroke: '#D6CFC0', 'stroke-width': '1' });
+      var c = svgEl('circle', { cx: a.x, cy: a.y, r: 2.5, fill: '#FAFAF7', stroke: '#D6CFC0', 'stroke-width': '1' });
       svg.appendChild(c);
       return c;
     });
@@ -328,7 +306,7 @@
       dots.forEach(function (dot, i) {
         var reached = (anchors[i].x - x0) / (x1 - x0) <= pp;
         dot.setAttribute('r', reached ? 4 : 2.5);
-        dot.setAttribute('fill', reached ? '#6D28D9' : '#FFFFFF');
+        dot.setAttribute('fill', reached ? '#6D28D9' : '#FAFAF7');
         dot.setAttribute('stroke', reached ? '#6D28D9' : '#D6CFC0');
       });
     }
@@ -337,8 +315,6 @@
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
   }
-
-  /* ---------- Chrome ---------- */
 
   function initTopbar() {
     var bar = document.getElementById('topbar');
@@ -367,30 +343,49 @@
     nodes.forEach(function (n) { io.observe(n); });
   }
 
-  /* ---------- Boot ---------- */
-
-  brownianField(document.getElementById('hero-field'), {
-    count: 17, steps: 240, scale: 5.4, drift: 0.55,
-    width: 1400, height: 900, loopMs: 12000, revealMs: 7500,
-    signature: true
-  });
-  brownianField(document.getElementById('closer-field'), {
-    count: 12, steps: 200, scale: 4.0, drift: 0.35,
-    width: 1600, height: 700, loopMs: 14000, revealMs: 9000
-  });
-  document.querySelectorAll('[data-band]').forEach(function (el) {
-    bandPath(el, {
-      width: 1600, height: 90, steps: 360, scale: 1.2,
-      durationMs: 28000, opacity: 0.55,
-      reverse: el.hasAttribute('data-reverse')
+  function initLoader() {
+    var loading = document.documentElement.classList.contains('is-loading');
+    if (!loading) return Promise.resolve();
+    return new Promise(function (resolve) {
+      window.setTimeout(function () {
+        document.documentElement.classList.remove('is-loading');
+        try { sessionStorage.setItem('ito-unpacked', '1'); } catch (e) {}
+        resolve();
+      }, 900);
     });
-  });
-  bandPath(document.getElementById('footer-band'), {
-    width: 1800, height: 120, steps: 420, scale: 2.0,
-    durationMs: 90000, opacity: 0.35
-  });
+  }
 
-  initTimeline();
-  initTopbar();
-  initReveals();
+  function bootFields() {
+    brownianField(document.getElementById('hero-field'), {
+      count: 17, steps: 240, scale: 5.4, drift: 0.55,
+      origin: [50, 38], width: 1400, height: 900, loopMs: 12000, revealMs: 7500,
+      signature: true
+    });
+    brownianField(document.getElementById('closer-field'), {
+      count: 12, steps: 200, scale: 4.0, drift: 0.35,
+      width: 1600, height: 700, loopMs: 14000, revealMs: 9000
+    });
+    document.querySelectorAll('[data-band]').forEach(function (el) {
+      bandPath(el, {
+        width: 1600, height: 90, steps: 360, scale: 1.2,
+        durationMs: 28000, opacity: 0.55,
+        reverse: el.hasAttribute('data-reverse')
+      });
+    });
+    bandPath(document.getElementById('footer-band'), {
+      width: 1800, height: 120, steps: 420, scale: 2.0,
+      durationMs: 90000, opacity: 0.35
+    });
+  }
+
+  function boot() {
+    initLoader().then(function () {
+      bootFields();
+      initTimeline();
+      initTopbar();
+      initReveals();
+    });
+  }
+
+  boot();
 })();
